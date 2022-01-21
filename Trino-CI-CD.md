@@ -31,3 +31,4 @@ The solution is to make the jobs shorter and (in PRs only) skip ones not relevan
 
 * [Make CI only build/test modules with any changes](https://github.com/trinodb/trino/pull/10323)
 * product tests cannot use Maven to identify dependencies, so they need to get a list of impacted connectors to skip irrelevant tests/groups/suites
+* an attempt at automatically identifying product test dependencies by collecting code coverage: [Enable Jacoco coverage for product tests](https://github.com/trinodb/trino/pull/10453) - this generates a lot of overhead (20% more wall time), requires to be cached somewhere and check for changes in any product tests 
