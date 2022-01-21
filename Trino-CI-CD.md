@@ -22,6 +22,15 @@ TODO to confirm the above, profile tests to be able to get average times for dif
 Possible solutions:
 * go through every test and see if they can be converted to integration tests - be careful not to reduce test coverage; historically, integration tests in Trino were not using containerized dependencies, so some tests were implemented as product tests, where dependencies were running in VMs
 
+TODO refine these notes:
+* split up suites to have more jobs, at least for different connectors (by group?) - everyone needs to clearly see if a test was run or not
+* if we make it easier to run _selected_ PTs locally, devs would start doing this and not relying completely on the pipeline
+* reports: if we skip any tests in a PR we should make sure they run on master after merge - compare values from surefire reports
+* PT launcher should be decoupled from envs and configs - this should make it easier to navigate there
+* do we want to allow excluding tests from suites when running manually?
+* we can pass options to PTs to run tests against different versions
+* PTs are supposed to allow testing a lot of different configurations, like different auth
+
 
 ### Queue
 
@@ -32,3 +41,8 @@ The solution is to make the jobs shorter and (in PRs only) skip ones not relevan
 * [Make CI only build/test modules with any changes](https://github.com/trinodb/trino/pull/10323)
 * product tests cannot use Maven to identify dependencies, so they need to get a list of impacted connectors to skip irrelevant tests/groups/suites
 * an attempt at automatically identifying product test dependencies by collecting code coverage: [Enable Jacoco coverage for product tests](https://github.com/trinodb/trino/pull/10453) - this generates a lot of overhead (20% more wall time), requires to be cached somewhere and check for changes in any product tests 
+
+### WIP PRs
+
+* how to avoid running full pipelines when the author of the PR knows it's not ready - use labels?
+* start pipelines by a bot instead of workflow triggers?
