@@ -21,6 +21,10 @@ TODO to confirm the above, profile tests to be able to get average times for dif
 
 Possible solutions:
 * go through every test and see if they can be converted to integration tests - be careful not to reduce test coverage; historically, integration tests in Trino were not using containerized dependencies, so some tests were implemented as product tests, where dependencies were running in VMs
+* for PRs that only modify selected connectors, skip product tests not using these, by checking which catalogs are configured in the PT environment; this requires:
+  * mapping Maven modules to connector names: https://github.com/trinodb/trino/compare/master...nineinchnick:plugin-features
+  * identifying connectors used in PT environments: https://github.com/trinodb/trino/pull/10761 and/or https://github.com/trinodb/trino/pull/10730
+  * skipping PTs by passing list of impacted connectors to the Product Test Launcher (PTL) 
 
 TODO refine these notes:
 * split up suites to have more jobs, at least for different connectors (by group?) - everyone needs to clearly see if a test was run or not
