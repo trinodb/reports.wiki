@@ -27,6 +27,7 @@ Possible solutions:
   * skipping PTs by passing list of impacted connectors to the Product Test Launcher (PTL) 
 * Move product tests to modules they test
   * How to break dependency cycles? (GIB doesn't look at dependency scope)
+  * How to make sure that Maven knows it should rebuild everything before running product tests to avoid using stale artifacts?
   * How to handle product tests which touch multiple modules? Which module should they end up in, and how do we run them when one of the other modules changes?
   * Convert product tests to run as regular Maven tests so GIB can handle running only the affected product tests.
 
