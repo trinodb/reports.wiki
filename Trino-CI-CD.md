@@ -25,6 +25,10 @@ Possible solutions:
   * mapping Maven modules to connector names: https://github.com/trinodb/trino/compare/master...nineinchnick:plugin-features
   * identifying connectors used in PT environments: https://github.com/trinodb/trino/pull/10761 and/or https://github.com/trinodb/trino/pull/10730
   * skipping PTs by passing list of impacted connectors to the Product Test Launcher (PTL) 
+* Move product tests to modules they test
+  * How to break dependency cycles? (GIB doesn't look at dependency scope)
+  * How to handle product tests which touch multiple modules? Which module should they end up in, and how do we run them when one of the other modules changes?
+  * Convert product tests to run as regular Maven tests so GIB can handle running only the affected product tests.
 
 TODO refine these notes:
 * split up suites to have more jobs, at least for different connectors (by group?) - everyone needs to clearly see if a test was run or not
