@@ -5,7 +5,7 @@
 #### Building and testing
 
 Attempts at reducing build time:
-  * [Only enable check plugins if air.check.skip-* is false](https://github.com/airlift/airbase/pull/293) - compilation (with checks) and test execution is done in separate steps, so test execution could skip checks
+  * **merged** [Only enable check plugins if air.check.skip-* is false](https://github.com/airlift/airbase/pull/293) - compilation (with checks) and test execution is done in separate steps, so test execution could skip checks
   * **merged** [Run git commit id Maven plugin only once](https://github.com/trinodb/trino/pull/10521) - this plugin was being executed for every module
   * **merged** [Enable Maven cache in the CI workflow](https://github.com/trinodb/trino/pull/10115) - TODO run the same query as in the description to see what impact it actually had (compare before and after 10th Dec)
   * **closed** [Speed up builds of freshly checked out branches](https://github.com/trinodb/trino/pull/10519) - this PR tested the impact of adding more Maven flags, like `-Dmaven.source.skip=true -Dmaven.site.skip=true -Dmaven.javadoc.skip=true`, which is negligible; it also tested disabling test compilation, which turned out not to be possible with a clean local repository
